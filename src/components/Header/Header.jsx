@@ -5,8 +5,9 @@ const Header = () => {
 
     const navLinks = <>
         <li><NavLink to="/">Home</NavLink></li>
-        <li><NavLink to="/signin">SignIn</NavLink></li>
-        <li><NavLink to="/signup">SignUp</NavLink></li>
+        <li><NavLink to="/addplant">Add Plant</NavLink></li>
+        <li><NavLink to="/myplants">My Plants</NavLink></li>
+        <li><NavLink to="/allplants">All Plants</NavLink></li>
     </>
     return (
         <div className="navbar bg-base-100 shadow-sm">
@@ -28,8 +29,9 @@ const Header = () => {
                     {navLinks}
                 </ul>
             </div>
-            <div className="navbar-end">
-                <a className="btn">Button</a>
+            <div className="navbar-end gap-6">
+                <NavLink to="/signin">SignIn</NavLink>
+                <NavLink to="/signup">SignUp</NavLink>
             </div>
         </div>
     );

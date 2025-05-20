@@ -6,8 +6,9 @@ const Footer = () => {
         <footer className="footer footer-horizontal footer-center bg-base-200 text-base-content rounded p-10">
             <nav className="grid grid-flow-col gap-4">
                 <NavLink to="/">Home</NavLink>
-                <NavLink to="/signin">SignIn</NavLink>
-                <NavLink to="/signup">SignUp</NavLink>
+                <li><NavLink to="/addplant">Add Plant</NavLink></li>
+                <li><NavLink to="/myplants">My Plants</NavLink></li>
+                <li><NavLink to="/allplants">All Plants</NavLink></li>
             </nav>
             <nav>
                 <div className="grid grid-flow-col gap-4">
