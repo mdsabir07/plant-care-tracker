@@ -3,5 +3,11 @@
 
 .navbar a.active,
 nav a.active {
-    color: aqua;
+    color: #6EA820;
+}
+.clrPrimary {
+    color: #6EA820;
+}
+.bg-clrPrimary {
+    background: #6EA820;
 }

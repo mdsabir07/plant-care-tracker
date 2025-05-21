@@ -1,4 +1,5 @@
 import React from 'react';
+import Swal from 'sweetalert2';
 
 const AddPlant = () => {
 
@@ -20,7 +21,17 @@ const AddPlant = () => {
         })
             .then(res => res.json())
             .then(data => {
-                console.log('After adding plant for send to db', data);
+                console.log("After adding plant for send to db", data);
+                // if (data.insertedId) {
+                Swal.fire({
+                    title: "Plant data added successfully to the database!",
+                    icon: "success",
+                    draggable: true
+                });
+
+                // }
+
+                form.reset();
             })
     }
     return (
@@ -93,7 +104,7 @@ const AddPlant = () => {
                         <input name='userEmail' type="email" placeholder="User Email" className="w-full bg-white focus:outline-0 p-3" />
                     </div>
 
-                    <button type="submit" className="cursor-pointer px-8 col-span-full text-2xl py-2 w-full font-semibold rounded bg-[#D2B48C] text-[#331A15]">Add Plant</button>
+                    <button type="submit" className="cursor-pointer px-8 col-span-full text-2xl py-2 w-full font-semibold rounded bg-clrPrimary text-white">Add Plant</button>
                 </div>
             </form>
 
