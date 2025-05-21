@@ -3,6 +3,7 @@ import { useLoaderData } from 'react-router';
 import PlantCard from '../../components/PlantCard/PlantCard';
 import { useState } from 'react';
 import { useEffect } from 'react';
+import HeroSlider from '../../components/Hero/HeroSlider';
 
 const Home = () => {
     const plants = useLoaderData();
@@ -14,7 +15,7 @@ const Home = () => {
     console.log(plants);
     return (
         <>
-            <h1 className='min-h-screen flex items-center justify-center text-7xl clrPrimary font-bold'>Slider section</h1>
+            <HeroSlider></HeroSlider>
 
             <section className="">
                 <div className="container flex flex-col justify-center p-4 mx-auto md:p-8">
