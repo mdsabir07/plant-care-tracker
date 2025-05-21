@@ -1,33 +1,48 @@
-import React, { useEffect, useState } from 'react';
-import { useLoaderData, useParams } from 'react-router';
+import React, { useEffect } from 'react';
+import { useLoaderData } from 'react-router';
 
 const PlantDetails = () => {
 
     const plants = useLoaderData();
-    // const { id } = useParams();
     // const [plantDetails, setplantDetails] = useState([]);
-    // const { _id, photo, plantName, healthStatus, Description, category, wateringFrequency, lastWateredDate, nextWateredDate, userName, userEmail } = singlePlant || {};
+    const { _id, photo, plantName, healthStatus, Description, category, wateringFrequency, lastWateredDate, nextWateredDate, userName } = plants || {};
     // console.log(plantDetails);
 
     useEffect(() => {
-        const plantTitle = "Plant Details - Plant Care Tracker";
-        document.title = `${plantTitle} - Plant Care Tracker`;
-        // const plantDetails = plants?.find(singlePlant => singlePlant._id === id);
-        // setplantDetails(plantDetails);
+        document.title = `${plants.plantName} - Plant Care Tracker`;
     }, [])
     return (
-        <div className="p-5 mx-auto sm:p-10 md:p-16 dark:bg-gray-100 dark:text-gray-800">
+        <div className="p-5 mx-auto sm:p-10 md:p-16 shadow-lg">
             <div className="flex flex-col max-w-3xl mx-auto overflow-hidden rounded">
-                <img src={plants.photo} alt="" className="w-full h-60 sm:h-96 dark:bg-gray-500" />
-                <div className="p-6 pb-12 m-4 mx-auto -mt-16 space-y-6 lg:max-w-2xl sm:px-10 sm:mx-12 lg:rounded-md dark:bg-gray-50">
+                <img src={photo} alt={plantName} className="w-full h-60 object-cover sm:h-96 dark:bg-gray-500" />
+                <div className="p-4 pb-12 m-4 mx-auto -mt-16 shadow-xl space-y-3 lg:max-w-2xl sm:px-6 sm:mx-12 lg:rounded-md">
                     <div className="space-y-2">
-                        <h1 className='text-6xl font-bold'>{plants.plantName}</h1>
-                        <p className="text-xs dark:text-gray-600">By
-                            <a rel="noopener noreferrer" href="#" className="text-xs hover:underline">{plants.userName}</a>
+                        <h1 className='text-4xl font-bold'>{plantName}</h1>
+                        <p className="text-xs">By
+                            <a rel="noopener noreferrer" href="#" className="text-xs clrPrimary hover:underline"> {userName}</a>
                         </p>
                     </div>
-                    <div className="dark:text-gray-800">
-                        {plants.Description}
+                    <div className="">
+                        {Description}
+                    </div>
+                    <div className='flex flex-col md:flex-row justify-between gap-3 border-t border-gray-200 pt-3 mt-4'>
+                        <p className="">Category: 
+                            <strong className='clrPrimary'> {category}</strong>
+                        </p>
+                        <p className="">Health status: 
+                            <strong className='clrPrimary'> {healthStatus}</strong>
+                        </p>
+                    </div>
+                    <div className='grid gap-4'>
+                        <p className="">Watering Frequency: 
+                            <strong className='clrPrimary'> {wateringFrequency}</strong>
+                        </p>
+                        <p className="">Last Watered Date: 
+                            <strong className='clrPrimary'> {lastWateredDate}</strong>
+                        </p>
+                        <p className="">Next Watered Date: 
+                            <strong className='clrPrimary'> {nextWateredDate}</strong>
+                        </p>
                     </div>
                 </div>
             </div>

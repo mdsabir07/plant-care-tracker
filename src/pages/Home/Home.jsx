@@ -16,7 +16,7 @@ const Home = () => {
         <>
             <h1 className='min-h-screen flex items-center justify-center text-7xl clrPrimary font-bold'>Slider section</h1>
 
-            <section className="dark:bg-gray-100 dark:text-gray-800">
+            <section className="">
                 <div className="container flex flex-col justify-center p-4 mx-auto md:p-8">
                     <h2 className="mb-12 text-4xl font-bold leading-none text-center sm:text-5xl">The best plant</h2>
                     <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-8">

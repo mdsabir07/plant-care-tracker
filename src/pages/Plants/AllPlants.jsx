@@ -6,9 +6,9 @@ const AllPlants = () => {
     const plants = useLoaderData();
     return (
         <div>
-            <section className="dark:bg-gray-100 dark:text-gray-800">
+            <section className="">
                 <div className="container flex flex-col justify-center p-4 mx-auto md:p-8">
-                    <h2 className="mb-12 text-4xl font-bold leading-none text-center sm:text-5xl">All plants : <span className='clrPrimary'>{plants.length}</span></h2>
+                    <h2 className="mb-12 text-4xl font-bold leading-none text-center sm:text-5xl">All plants : <span className='clrPrimary'>{plants?.length}</span></h2>
 
 
                     <table className="w-full p-6 text-xs text-left whitespace-nowrap">
@@ -34,11 +34,9 @@ const AllPlants = () => {
                                 </th>
                             </tr>
                         </thead>
-                        <tbody className="border-b dark:bg-gray-50 dark:border-gray-300">
+                        <tbody className="border-b">
                             {
                                 plants?.map((plant, index) =>
-
-
                                     <tr key={plant._id} className='border-1 border-[#6EA820]'>
                                         <td className="px-3 text-lg clrPrimary font-medium">{index + 1}</td>
                                         <td className="px-3 py-2">
@@ -62,7 +60,6 @@ const AllPlants = () => {
                                             </Link>
                                         </td>
                                     </tr>
-
                                 )
                             }
                         </tbody>
