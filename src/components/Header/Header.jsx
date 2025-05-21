@@ -1,6 +1,7 @@
 import React from 'react';
 import ThemeToggle from '../ThemeToggle'; // Ensure this path is correct
-import { NavLink } from 'react-router';
+import { Link, NavLink } from 'react-router';
+import logo from '../../assets/PlantCare_Logo.png';
 
 const Header = () => {
     const navLinks = (
@@ -25,7 +26,9 @@ const Header = () => {
                         {navLinks}
                     </ul>
                 </div>
-                <a className="btn btn-ghost text-xl">MyApp</a>
+                <Link to="/">
+                    <img src={logo} alt="Logo" className='max-w-40' />
+                </Link>
             </div>
             <div className="navbar-center hidden lg:flex">
                 <ul className="menu menu-horizontal px-1">

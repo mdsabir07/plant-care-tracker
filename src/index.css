@@ -4,11 +4,11 @@
 
 /* Custom colors */
 .clrPrimary {
-  color: #6EA820;
+  color: #579D55;
 }
 
 .bg-clrPrimary {
-  background-color: #6EA820;
+  background-color: #579D55;
 }
 
 /* Dark mode styles */
@@ -32,10 +32,10 @@ nav a {
 /* Dark mode active links */
 html.dark .navbar a,
 html.dark nav a {
-  color: #6EA820;  /* Green link color when dark */
+  color: #579D55;  /* Green link color when dark */
 }
 
 html.light .navbar a,
 html.light nav a {
-  color: #6EA820;  /* Green link color when light */
+  color: #579D55;  /* Green link color when light */
 }
