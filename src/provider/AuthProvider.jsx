@@ -1,0 +1,23 @@
+import React from 'react';
+import { createUserWithEmailAndPassword } from 'firebase/auth';
+import { AuthContext } from './AuthContexts';
+import { auth } from '../firebase/firebase.config';
+
+const AuthProvider = ({ children }) => {
+
+    // Create user with email and password
+    const createUser = (email, password) => {
+        return createUserWithEmailAndPassword(auth, email, password);
+    }
+
+    const userInfo = {
+        createUser
+    }
+    return (
+        <AuthContext value={userInfo}>
+            {children}
+        </AuthContext>
+    );
+};
+
+export default AuthProvider;

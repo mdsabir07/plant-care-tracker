@@ -44,22 +44,22 @@ const AddPlant = () => {
                 <div className="grid grid-cols-12 gap-4">
                     <div className="col-span-full">
                         <label className="text-sm">Photo URL</label>
-                        <input name='photo' type="text" placeholder="Enter Photo URL" className="w-full border-1 border-[#6EA820] rounded-sm focus:outline-0 p-3" />
+                        <input name='photo' type="text" placeholder="Enter Photo URL" className="w-full border-1 border-[#00A63E] rounded-sm focus:outline-0 p-3" />
                     </div>
                     <div className="col-span-full">
                         <label className="text-sm">Plant Name</label>
-                        <input name='plantName' type="text" placeholder="Enter Plant Name" className="w-full border-1 border-[#6EA820] rounded-sm focus:outline-0 p-3" />
+                        <input name='plantName' type="text" placeholder="Enter Plant Name" className="w-full border-1 border-[#00A63E] rounded-sm focus:outline-0 p-3" />
                     </div>
 
 
                     <div className="col-span-full">
                         <label className="text-sm">Description</label>
-                        <textarea name='Description' placeholder="Description" rows={2} className="w-full border-1 border-[#6EA820] rounded-sm focus:outline-0 p-3"></textarea>
+                        <textarea name='Description' placeholder="Description" rows={2} className="w-full border-1 border-[#00A63E] rounded-sm focus:outline-0 p-3"></textarea>
                     </div>
 
                     <div className="col-span-full sm:col-span-6">
                         <label className="text-sm">Category</label>
-                        <select defaultValue="Select a category" name='category' className="w-full border-1 border-[#6EA820] rounded-sm focus:outline-0 p-3">
+                        <select defaultValue="Select a category" name='category' className="w-full border-1 border-[#00A63E] rounded-sm focus:outline-0 p-3">
                             <option disabled={true}>Select a category</option>
                             <option>Succulents</option>
                             <option>Ferns</option>
@@ -71,7 +71,7 @@ const AddPlant = () => {
 
                     <div className="col-span-full sm:col-span-6">
                         <label className="text-sm">Care Level</label>
-                        <select defaultValue="Select Care Level" name='category' className="w-full border-1 border-[#6EA820] rounded-sm focus:outline-0 p-3">
+                        <select defaultValue="Select Care Level" name='category' className="w-full border-1 border-[#00A63E] rounded-sm focus:outline-0 p-3">
                             <option disabled={true}>Select Care Level</option>
                             <option>Easy</option>
                             <option>Moderate</option>
@@ -80,28 +80,28 @@ const AddPlant = () => {
                     </div>
                     <div className="col-span-full sm:col-span-6">
                         <label className="text-sm">Watering Frequency</label>
-                        <input name='wateringFrequency' type="text" placeholder="(e.g., every 3 days)" className="w-full border-1 border-[#6EA820] rounded-sm focus:outline-0 p-3" />
+                        <input name='wateringFrequency' type="text" placeholder="(e.g., every 3 days)" className="w-full border-1 border-[#00A63E] rounded-sm focus:outline-0 p-3" />
                     </div>
 
                     <div className="col-span-full sm:col-span-6">
                         <label className="text-sm">Last Watered Date</label>
-                        <input name='lastWateredDate' type="date" placeholder="Last Watered Date" className="w-full border-1 border-[#6EA820] rounded-sm focus:outline-0 p-3" />
+                        <input name='lastWateredDate' type="date" placeholder="Last Watered Date" className="w-full border-1 border-[#00A63E] rounded-sm focus:outline-0 p-3" />
                     </div>
                     <div className="col-span-full sm:col-span-6">
                         <label className="text-sm">Next Watered Date</label>
-                        <input name='nextWateredDate' type="date" placeholder="Next Watered Date" className="w-full border-1 border-[#6EA820] rounded-sm focus:outline-0 p-3" />
+                        <input name='nextWateredDate' type="date" placeholder="Next Watered Date" className="w-full border-1 border-[#00A63E] rounded-sm focus:outline-0 p-3" />
                     </div>
                     <div className="col-span-full sm:col-span-6">
                         <label className="text-sm">Health Status</label>
-                        <input name='healthStatus' type="text" placeholder="Health Status" className="w-full border-1 border-[#6EA820] rounded-sm focus:outline-0 p-3" />
+                        <input name='healthStatus' type="text" placeholder="Health Status" className="w-full border-1 border-[#00A63E] rounded-sm focus:outline-0 p-3" />
                     </div>
                     <div className="col-span-full sm:col-span-6">
                         <label className="text-sm">User Name</label>
-                        <input name='userName' type="text" placeholder="User Name" className="w-full border-1 border-[#6EA820] rounded-sm focus:outline-0 p-3" />
+                        <input name='userName' type="text" placeholder="User Name" className="w-full border-1 border-[#00A63E] rounded-sm focus:outline-0 p-3" />
                     </div>
                     <div className="col-span-full sm:col-span-6">
                         <label className="text-sm">User Email</label>
-                        <input name='userEmail' type="email" placeholder="User Email" className="w-full border-1 border-[#6EA820] rounded-sm focus:outline-0 p-3" />
+                        <input name='userEmail' type="email" placeholder="User Email" className="w-full border-1 border-[#00A63E] rounded-sm focus:outline-0 p-3" />
                     </div>
 
                     <button type="submit" className="cursor-pointer px-8 col-span-full text-2xl py-2 w-full font-semibold rounded bg-clrPrimary text-white">Add Plant</button>
