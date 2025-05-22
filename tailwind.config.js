@@ -8,7 +8,7 @@ export default {
   theme: {
     extend: {
       colors: {
-        clrPrimary: '#6EA820', 
+        clrPrimary: '#00A63E', 
       },
     },
   },

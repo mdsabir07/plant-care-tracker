@@ -1,19 +1,19 @@
 /* Tailwind imports */
-@import 'tailwindcss';
-@import 'daisyui';
+@import "tailwindcss";
+@plugin "daisyui";
 
 /* Custom colors */
-.clrPrimary {
-  color: #6EA820;
+.clrPrimary, .active {
+  color: #00A63E;
 }
 
 .bg-clrPrimary {
-  background-color: #6EA820;
+  background-color: #00A63E;
 }
 
 /* Dark mode styles */
 html.dark body {
-  background-color: #111827; 
+  background-color: #070709; 
   color: white;
 }
 
@@ -32,10 +32,10 @@ nav a {
 /* Dark mode active links */
 html.dark .navbar a,
 html.dark nav a {
-  color: #6EA820;  /* Green link color when dark */
+  color: #00A63E;  /* Green link color when dark */
 }
 
 html.light .navbar a,
 html.light nav a {
-  color: #6EA820;  /* Green link color when light */
+  color: #00A63E;  /* Green link color when light */
 }

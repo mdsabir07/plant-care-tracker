@@ -59,7 +59,7 @@ const HeroSlider = () => {
                                 <p className="text-white text-lg md:text-xl mb-6">{slide.description}</p>
                                 <a
                                     href={slide.buttonLink}
-                                    className="bg-[#6EA820] hover:bg-[#5c9119] text-white font-semibold py-3 px-6 rounded transition"
+                                    className="bg-[#00A63E] hover:bg-[#199123] text-white font-semibold py-3 px-6 rounded transition"
                                 >
                                     {slide.buttonText}
                                 </a>
@@ -74,7 +74,7 @@ const HeroSlider = () => {
                 {`
                     .swiper-button-next,
                     .swiper-button-prev {
-                        color: #6EA820;
+                        color: #00A63E;
                     }
 
                     .swiper-pagination-bullet {
@@ -83,7 +83,7 @@ const HeroSlider = () => {
                     }
 
                     .swiper-pagination-bullet-active {
-                        background-color: #6EA820;
+                        background-color: #00A63E;
                     }
                 `}
             </style>
