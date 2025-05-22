@@ -7,7 +7,7 @@ const Footer = () => {
             <nav className="grid grid-flow-col gap-4">
                 <NavLink to="/">Home</NavLink>
                 <li><NavLink to="/addplant">Add Plant</NavLink></li>
-                <li><NavLink to="/myplants">My Plants</NavLink></li>
+                <li><NavLink to="/myplants/">My Plants</NavLink></li>
                 <li><NavLink to="/allplants">All Plants</NavLink></li>
             </nav>
             <nav>

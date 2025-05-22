@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router';
 
 const PlantCard = ({ plant }) => {
+    console.log('Plant Card Data:', plant); // Debug log
     const { _id, photo, plantName, category, healthStatus } = plant || {};
     return (
         <div className="max-w-xs rounded-md shadow-md relative">

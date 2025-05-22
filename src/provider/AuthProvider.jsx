@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { createUserWithEmailAndPassword, GoogleAuthProvider, onAuthStateChanged, signInWithEmailAndPassword, signInWithPopup, signOut } from 'firebase/auth';
+import { createUserWithEmailAndPassword, GoogleAuthProvider, onAuthStateChanged, signInWithEmailAndPassword, signInWithPopup, signOut, updateProfile } from 'firebase/auth';
 import { AuthContext } from './AuthContexts';
 import { auth } from '../firebase/firebase.config';
 import { useState } from 'react';
@@ -28,6 +28,11 @@ const AuthProvider = ({ children }) => {
         return signInWithPopup(auth, googleProvider);
     }
 
+    // Update profile data
+    const updateUser = async (updatedData) => {
+        await updateProfile(auth.currentUser, updatedData);
+        setUser({ ...auth.currentUser });
+    }
     // singOut
     const logOut = () => {
         return signOut(auth);
@@ -50,6 +55,7 @@ const AuthProvider = ({ children }) => {
         signInUser,
         signInWithGoogle,
         logOut,
+        updateUser,
         loading
     }
     return (

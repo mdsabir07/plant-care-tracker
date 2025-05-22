@@ -11,7 +11,6 @@ import Loader from "../components/Loader/Loader";
 import PlantDetails from "../pages/Plants/PlantDetails";
 import Error404 from "../pages/Error404";
 import PrivateRoute from "../provider/PrivateRoute";
-import Profile from "../pages/Users/Profile";
 
 export const router = createBrowserRouter([
     {
@@ -20,7 +19,12 @@ export const router = createBrowserRouter([
         children: [
             {
                 index: true,
-                loader: () => fetch('http://localhost:3000/plants'),
+                loader: () => fetch('http://localhost:3000/plants')
+                    .then(res => res.json())
+                    .catch(err => {
+                        console.error("Error fetching plants for All Plants page:", err);
+                        return [];
+                    }),
                 hydrateFallbackElement: <Loader></Loader>,
                 Component: Home,
                 handle: { title: 'Home - Plant Care Tracker' }
@@ -32,24 +36,37 @@ export const router = createBrowserRouter([
             },
             {
                 path: '/myplants',
-                element: <PrivateRoute><MyPlants></MyPlants></PrivateRoute>,
+                element: <PrivateRoute><MyPlants /></PrivateRoute>,
                 handle: { title: 'My Plant - Plant Care Tracker' }
             },
+
             {
-                path: '/updateplant',
+                path: '/updateplant/:id',
+                loader: ({ params }) => fetch(`http://localhost:3000/plants/${params.id}`),
+                hydrateFallbackElement: <Loader></Loader>,
                 element: <PrivateRoute><UpdatePlant></UpdatePlant></PrivateRoute>,
                 handle: { title: 'Update Plant - Plant Care Tracker' }
             },
             {
                 path: '/allplants',
-                loader: () => fetch('http://localhost:3000/plants'),
+                loader: () => fetch('http://localhost:3000/plants')
+                    .then(res => res.json())
+                    .catch(err => {
+                        console.error("Error fetching plants for All Plants page:", err);
+                        return [];
+                    }),
                 hydrateFallbackElement: <Loader></Loader>,
                 Component: AllPlants,
                 handle: { title: 'All Plants - Plant Care Tracker' }
             },
             {
                 path: '/plants/:id',
-                loader: ({params}) => fetch(`http://localhost:3000/plants/${params.id}`),
+                loader: ({ params }) => fetch(`http://localhost:3000/plants/${params.id}`)
+                    .then(res => res.json())
+                    .catch(err => {
+                        console.error("Error fetching plants for All Plants page:", err);
+                        return [];
+                    }),
                 hydrateFallbackElement: <Loader></Loader>,
                 element: <PrivateRoute><PlantDetails></PlantDetails></PrivateRoute>,
                 handle: { title: 'Plant Details - Plant Care Tracker' }
@@ -63,11 +80,6 @@ export const router = createBrowserRouter([
                 path: '/signup',
                 Component: SignUp,
                 handle: { title: 'Sign Up - Plant Care Tracker' }
-            },
-            {
-                path: '/profile',
-                element: <PrivateRoute><Profile></Profile></PrivateRoute>,
-                handle: { title: 'Profile - Plant Care Tracker' }
             },
             {
                 path: '*',

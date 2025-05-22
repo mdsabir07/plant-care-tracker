@@ -2,14 +2,11 @@ import React, { useContext } from 'react';
 import ThemeToggle from '../ThemeToggle'; // Ensure this path is correct
 import { Link, NavLink } from 'react-router';
 import logo from '../../assets/PlantCare_Logo.png';
-
 import Swal from 'sweetalert2';
 import { AuthContext } from '../../provider/AuthContexts';
 
 const Header = () => {
     const { user, logOut } = useContext(AuthContext);
-
-    console.log(user);
 
     const handleLogOut = () => {
         logOut()
@@ -40,8 +37,8 @@ const Header = () => {
         {
             user ?
                 <>
-                    <Link to="/profile">
-                        <img src={user.photoURL} title={user.name} />
+                    <Link to="/myplants">
+                        <img src={user?.photoURL} title={user?.displayName} className="h-10 w-10 rounded-full" />
                     </Link>
                     <Link onClick={handleLogOut}>LogOut</Link>
                 </>
