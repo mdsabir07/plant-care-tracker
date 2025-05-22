@@ -1,10 +1,14 @@
-import React, { use } from 'react';
-import { Link } from 'react-router';
+import React, { use, useState } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router';
 import { AuthContext } from '../../provider/AuthContexts';
 import Swal from 'sweetalert2';
 
 const SignUp = () => {
     const { createUser } = use(AuthContext);
+    const [err, setErr] = useState('');
+
+    const location = useLocation();
+    const navigate = useNavigate();
 
     const handleSignUp = e => {
         e.preventDefault();
@@ -13,6 +17,15 @@ const SignUp = () => {
 
         const formData = new FormData(form);
         const { email, password, ...restFormData } = Object.fromEntries(formData.entries());
+
+        setErr('');
+
+        // Validate password (regular expression)
+        const passRegExp = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^\w\s]).{6,}$/;
+        if (passRegExp.test(password) === false) {
+            setErr("Password must include at least one lowercase, one uppercase, one digit, one special character (symbol) and 6 characters or longer");
+            return;
+        }
 
         // creating user to firebase
         createUser(email, password)
@@ -45,10 +58,14 @@ const SignUp = () => {
                                 timer: 1500
                             });
                         }
+                        form.reset();
+                        navigate(`${location.state ? location.state : "/"}`);
                     })
             })
             .catch(error => {
-                console.log(error);
+                const errorCode = error.code;
+                const errorMsg = error.message;
+                setErr(errorCode, errorMsg);
             })
     }
     return (
@@ -68,6 +85,7 @@ const SignUp = () => {
                 <label htmlFor="password" className="self-start mt-3 text-xs font-semibold">Password</label>
                 <input id="password" type="password" name='password' className="flex items-center h-12 px-4 mt-2 rounded focus:outline-none focus:ring-2 border-1 border-[#00A63E]" />
                 <button type="submit" className="cursor-pointer w-full bg-clrPrimary flex items-center justify-center h-12 px-6 mt-8 text-sm font-semibold rounded">Sign up</button>
+                {err && <p className='text-red-500'>{err}</p>}
                 <div className="flex justify-center mt-6 space-x-2 text-xs">
                     <span className="">Already have an account?</span>
                     <Link to="/signin" className="clrPrimary">Sign In</Link>

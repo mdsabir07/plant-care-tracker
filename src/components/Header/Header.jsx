@@ -1,9 +1,34 @@
-import React from 'react';
+import React, { useContext } from 'react';
 import ThemeToggle from '../ThemeToggle'; // Ensure this path is correct
 import { Link, NavLink } from 'react-router';
 import logo from '../../assets/PlantCare_Logo.png';
 
+import Swal from 'sweetalert2';
+import { AuthContext } from '../../provider/AuthContexts';
+
 const Header = () => {
+    // const { user, logOut } = use(AuthContext);
+    const { user, logOut } = useContext(AuthContext);
+
+    // const pho = user.photo;
+    console.log(user);
+
+    const handleLogOut = () => {
+        logOut()
+            .then(() => {
+                Swal.fire({
+                    position: "center",
+                    icon: "success",
+                    title: `LogOut successful!`,
+                    showConfirmButton: false,
+                    timer: 1500
+                });
+            })
+            .catch(error => {
+                console.log(error);
+            })
+    }
+
     const navLinks = (
         <>
             <li><NavLink to="/">Home</NavLink></li>
@@ -12,6 +37,23 @@ const Header = () => {
             <li><NavLink to="/allplants">All Plants</NavLink></li>
         </>
     );
+
+    const userLinks = <>
+        {
+            user ?
+                <>
+                    <Link to="/profile">
+                        <img src={user.photo} title={user.name} />
+                    </Link>
+                    <Link onClick={handleLogOut}>LogOut</Link>
+                </>
+                :
+                <>
+                    <NavLink to="/signin">Login</NavLink>
+                    <NavLink to="/signup">Register</NavLink>
+                </>
+        }
+    </>
 
     return (
         <div className="navbar shadow-sm">
@@ -36,8 +78,9 @@ const Header = () => {
                 </ul>
             </div>
             <div className="navbar-end gap-6">
-                <NavLink to="/signin">SignIn</NavLink>
-                <NavLink to="/signup">SignUp</NavLink>
+                {
+                    userLinks
+                }
                 <ThemeToggle />
             </div>
         </div>
