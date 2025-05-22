@@ -10,6 +10,8 @@ import UpdatePlant from "../pages/Plants/UpdatePlant";
 import Loader from "../components/Loader/Loader";
 import PlantDetails from "../pages/Plants/PlantDetails";
 import Error404 from "../pages/Error404";
+import PrivateRoute from "../provider/PrivateRoute";
+import Profile from "../pages/Users/Profile";
 
 export const router = createBrowserRouter([
     {
@@ -25,17 +27,17 @@ export const router = createBrowserRouter([
             },
             {
                 path: '/addplant',
-                Component: AddPlant,
+                element: <PrivateRoute><AddPlant></AddPlant></PrivateRoute>,
                 handle: { title: 'Add Plant - Plant Care Tracker' }
             },
             {
                 path: '/myplants',
-                Component: MyPlants,
+                element: <PrivateRoute><MyPlants></MyPlants></PrivateRoute>,
                 handle: { title: 'My Plant - Plant Care Tracker' }
             },
             {
                 path: '/updateplant',
-                Component: UpdatePlant,
+                element: <PrivateRoute><UpdatePlant></UpdatePlant></PrivateRoute>,
                 handle: { title: 'Update Plant - Plant Care Tracker' }
             },
             {
@@ -49,7 +51,7 @@ export const router = createBrowserRouter([
                 path: '/plants/:id',
                 loader: ({params}) => fetch(`http://localhost:3000/plants/${params.id}`),
                 hydrateFallbackElement: <Loader></Loader>,
-                Component: PlantDetails,
+                element: <PrivateRoute><PlantDetails></PlantDetails></PrivateRoute>,
                 handle: { title: 'Plant Details - Plant Care Tracker' }
             },
             {
@@ -61,6 +63,11 @@ export const router = createBrowserRouter([
                 path: '/signup',
                 Component: SignUp,
                 handle: { title: 'Sign Up - Plant Care Tracker' }
+            },
+            {
+                path: '/profile',
+                element: <PrivateRoute><Profile></Profile></PrivateRoute>,
+                handle: { title: 'Profile - Plant Care Tracker' }
             },
             {
                 path: '*',

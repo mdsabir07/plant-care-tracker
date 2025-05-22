@@ -7,10 +7,8 @@ import Swal from 'sweetalert2';
 import { AuthContext } from '../../provider/AuthContexts';
 
 const Header = () => {
-    // const { user, logOut } = use(AuthContext);
     const { user, logOut } = useContext(AuthContext);
 
-    // const pho = user.photo;
     console.log(user);
 
     const handleLogOut = () => {
@@ -43,7 +41,7 @@ const Header = () => {
             user ?
                 <>
                     <Link to="/profile">
-                        <img src={user.photo} title={user.name} />
+                        <img src={user.photoURL} title={user.name} />
                     </Link>
                     <Link onClick={handleLogOut}>LogOut</Link>
                 </>
