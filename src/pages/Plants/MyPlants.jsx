@@ -52,8 +52,10 @@ const MyPlants = () => {
     };
 
     return (
-        <div>
-            <h2>My Plants : {plants.length}</h2>
+        <div className='container flex flex-col justify-center p-4 mx-auto md:p-8'>
+            <h2 className="mb-12 text-4xl font-bold leading-none text-center sm:text-5xl">
+                All plants : <span className='clrPrimary'>{plants?.length}</span>
+            </h2>
             {plants.length === 0 ? (
                 <p>No plants found</p>
             ) : (
@@ -87,17 +89,17 @@ const MyPlants = () => {
                                         </td>
                                         <td>{plant.wateringFrequency}</td>
                                         <th className='flex gap-2'>
-                                            <button 
-                                            onClick={() => handleUpdate(plant._id)} 
-                                            title='Update' 
-                                            className='p-2 rounded-sm flex justify-center items-center bg-clrPrimary text-white cursor-pointer'>
-                                                <GrUpdate size={20}/>
+                                            <button
+                                                onClick={() => handleUpdate(plant._id)}
+                                                title='Update'
+                                                className='p-2 rounded-sm flex justify-center items-center bg-clrPrimary text-white cursor-pointer'>
+                                                <GrUpdate size={20} />
                                             </button>
-                                            <button 
-                                            onClick={() => handleDelete(plant._id)} 
-                                            title='Delete'
-                                            className='p-2 rounded-sm flex justify-center items-center bg-red-600 text-white cursor-pointer'>
-                                                <MdDelete size={20}/>
+                                            <button
+                                                onClick={() => handleDelete(plant._id)}
+                                                title='Delete'
+                                                className='p-2 rounded-sm flex justify-center items-center bg-red-600 text-white cursor-pointer'>
+                                                <MdDelete size={20} />
                                             </button>
                                         </th>
                                     </tr>

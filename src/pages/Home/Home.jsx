@@ -3,6 +3,8 @@ import { useLoaderData } from 'react-router';
 import PlantCard from '../../components/PlantCard/PlantCard';
 import { useState, useEffect } from 'react';
 import HeroSlider from '../../components/Hero/HeroSlider';
+import TopPlantCareMistakes from '../../components/TopPlantCareMistakes';
+import Newsletter from '../../components/NewsLetter';
 
 const Home = () => {
     const plants = useLoaderData();
@@ -19,16 +21,19 @@ const Home = () => {
         <>
             <HeroSlider />
 
-            <section className="">
-                <div className="container flex flex-col justify-center p-4 mx-auto md:p-8">
-                    <h2 className="mb-12 text-4xl font-bold leading-none text-center sm:text-5xl">The best plant</h2>
-                    <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-8">
-                        {
-                            displayPlants?.map(plant => <PlantCard key={plant._id} plant={plant} />)
-                        }
-                    </div>
+            <div className="container flex flex-col justify-center p-4 mx-auto md:p-8">
+                <h2 className="mb-12 text-4xl font-bold leading-none text-center sm:text-5xl">The best plant</h2>
+                <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-8">
+                    {
+                        displayPlants?.map(plant => <PlantCard key={plant._id} plant={plant} />)
+                    }
                 </div>
-            </section>
+            </div>
+
+            <TopPlantCareMistakes />
+
+            {/* Newsletter */}
+            <Newsletter />
         </>
     );
 };
