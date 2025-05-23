@@ -1,10 +1,14 @@
 import React, { useEffect, useState, useContext } from 'react';
 import Swal from 'sweetalert2';
 import { AuthContext } from '../../provider/AuthContexts';
+import { useNavigate } from 'react-router-dom';  // Import useNavigate from react-router-dom
+import { GrUpdate } from "react-icons/gr";
+import { MdDelete } from "react-icons/md";
 
 const MyPlants = () => {
     const { user } = useContext(AuthContext);
     const [plants, setPlants] = useState([]);
+    const navigate = useNavigate();  // Initialize useNavigate
 
     useEffect(() => {
         if (user?.email) {
@@ -23,10 +27,9 @@ const MyPlants = () => {
     }, [user]);
 
     const handleUpdate = (id) => {
-        // You can navigate to an update form using React Router's navigate
-        // Example: navigate(`/update-plant/${id}`);
+        // Navigate to the update page using the plant's ID
+        navigate(`/updateplant/${id}`);
     };
-
 
     const handleDelete = (id) => {
         Swal.fire({
@@ -83,9 +86,19 @@ const MyPlants = () => {
                                             {plant.healthStatus}
                                         </td>
                                         <td>{plant.wateringFrequency}</td>
-                                        <th>
-                                            <button onClick={() => handleUpdate(plant._id)}>Update</button>
-                                            <button onClick={() => handleDelete(plant._id)}>Delete</button>
+                                        <th className='flex gap-2'>
+                                            <button 
+                                            onClick={() => handleUpdate(plant._id)} 
+                                            title='Update' 
+                                            className='p-2 rounded-sm flex justify-center items-center bg-clrPrimary text-white cursor-pointer'>
+                                                <GrUpdate size={20}/>
+                                            </button>
+                                            <button 
+                                            onClick={() => handleDelete(plant._id)} 
+                                            title='Delete'
+                                            className='p-2 rounded-sm flex justify-center items-center bg-red-600 text-white cursor-pointer'>
+                                                <MdDelete size={20}/>
+                                            </button>
                                         </th>
                                     </tr>
                                 ))}
@@ -93,7 +106,6 @@ const MyPlants = () => {
                         </table>
                     </div>
                 </>
-
             )}
         </div>
     );

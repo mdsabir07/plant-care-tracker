@@ -72,17 +72,17 @@ const SignUp = () => {
         <div className="flex items-center justify-center text-center">
             <form onSubmit={handleSignUp} className="flex flex-col w-full max-w-lg p-12 rounded shadow-lg">
                 <h1 className='text-4xl font-bold'>Sing up</h1>
-                <label htmlFor="name" className="self-start text-xs font-semibold">Name</label>
+                <label htmlFor="name" className="self-start text-xs font-semibold mt-4">Name</label>
                 <input id="name" type="text" name='name' className="flex items-center h-12 px-4 mt-2 rounded  focus:outline-none focus:ring-2 border-1 border-[#00A63E]" />
-                <label htmlFor="address" className="self-start text-xs font-semibold">Address</label>
+                <label htmlFor="address" className="self-start text-xs font-semibold mt-4">Address</label>
                 <input id="address" type="text" name='address' className="flex items-center h-12 px-4 mt-2 rounded focus:outline-none focus:ring-2 border-1 border-[#00A63E]" />
-                <label htmlFor="phone" className="self-start text-xs font-semibold">Phone</label>
+                <label htmlFor="phone" className="self-start text-xs font-semibold mt-4">Phone</label>
                 <input id="phone" type="text" name='phone' className="flex items-center h-12 px-4 mt-2 rounded focus:outline-none focus:ring-2 border-1 border-[#00A63E]" />
-                <label htmlFor="photo" className="self-start text-xs font-semibold">Photo URL</label>
+                <label htmlFor="photo" className="self-start text-xs font-semibold mt-4">Photo URL</label>
                 <input id="photo" type="text" name='photo' className="flex items-center h-12 px-4 mt-2 rounded focus:outline-none focus:ring-2 border-1 border-[#00A63E]" />
-                <label htmlFor="email" className="self-start text-xs font-semibold">Email</label>
+                <label htmlFor="email" className="self-start text-xs font-semibold mt-4">Email</label>
                 <input id="email" type="email" name='email' className="flex items-center h-12 px-4 mt-2 rounded focus:outline-none focus:ring-2 border-1 border-[#00A63E]" />
-                <label htmlFor="password" className="self-start mt-3 text-xs font-semibold">Password</label>
+                <label htmlFor="password" className="self-start text-xs font-semibold mt-4">Password</label>
                 <input id="password" type="password" name='password' className="flex items-center h-12 px-4 mt-2 rounded focus:outline-none focus:ring-2 border-1 border-[#00A63E]" />
                 <button type="submit" className="cursor-pointer w-full bg-clrPrimary flex items-center justify-center h-12 px-6 mt-8 text-sm font-semibold rounded">Sign up</button>
                 {err && <p className='text-red-500'>{err}</p>}

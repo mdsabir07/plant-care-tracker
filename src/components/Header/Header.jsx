@@ -1,12 +1,13 @@
 import React, { useContext } from 'react';
-import ThemeToggle from '../ThemeToggle'; // Ensure this path is correct
-import { Link, NavLink } from 'react-router';
-import logo from '../../assets/PlantCare_Logo.png';
+import { Link, NavLink } from 'react-router-dom'; // Correct import for react-router v6+
+import ThemeToggle from '../ThemeToggle';
 import Swal from 'sweetalert2';
 import { AuthContext } from '../../provider/AuthContexts';
+import logo from '../../assets/PlantCare_Logo.png';
 
 const Header = () => {
     const { user, logOut } = useContext(AuthContext);
+    const { photo, name } = user || {};
 
     const handleLogOut = () => {
         logOut()
@@ -22,7 +23,7 @@ const Header = () => {
             .catch(error => {
                 console.log(error);
             })
-    }
+    };
 
     const navLinks = (
         <>
@@ -33,22 +34,28 @@ const Header = () => {
         </>
     );
 
-    const userLinks = <>
-        {
-            user ?
+    const userLinks = (
+        <>
+            {user?.email ? (
                 <>
                     <Link to="/myplants">
-                        <img src={user?.photoURL} title={user?.displayName} className="h-10 w-10 rounded-full" />
+                        <img
+                            src={photo}
+                            alt={name || 'User'}
+                            title={name || 'User'}
+                            className="h-10 w-10 rounded-full"
+                        />
                     </Link>
                     <Link onClick={handleLogOut}>LogOut</Link>
                 </>
-                :
+            ) : (
                 <>
                     <NavLink to="/signin">Login</NavLink>
                     <NavLink to="/signup">Register</NavLink>
                 </>
-        }
-    </>
+            )}
+        </>
+    );
 
     return (
         <div className="navbar shadow-sm">
@@ -64,7 +71,7 @@ const Header = () => {
                     </ul>
                 </div>
                 <Link to="/">
-                    <img src={logo} alt="Logo" className='max-w-40' />
+                    <img src={logo} alt="Logo" className="max-w-40" />
                 </Link>
             </div>
             <div className="navbar-center hidden lg:flex">
@@ -73,9 +80,7 @@ const Header = () => {
                 </ul>
             </div>
             <div className="navbar-end gap-6">
-                {
-                    userLinks
-                }
+                {userLinks}
                 <ThemeToggle />
             </div>
         </div>

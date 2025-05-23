@@ -1,15 +1,15 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { createUserWithEmailAndPassword, GoogleAuthProvider, onAuthStateChanged, signInWithEmailAndPassword, signInWithPopup, signOut, updateProfile } from 'firebase/auth';
 import { AuthContext } from './AuthContexts';
 import { auth } from '../firebase/firebase.config';
-import { useState } from 'react';
+import axios from 'axios';  // You'll use axios to fetch user data from your server
 
 const googleProvider = new GoogleAuthProvider();
 
 const AuthProvider = ({ children }) => {
-
     const [loading, setLoading] = useState(true);
     const [user, setUser] = useState(null);
+    const [serverUserData, setServerUserData] = useState(null); // Store server data here
 
     // Create user with email and password
     const createUser = (email, password) => {
@@ -17,32 +17,49 @@ const AuthProvider = ({ children }) => {
         return createUserWithEmailAndPassword(auth, email, password);
     }
 
-    // SingIn user
+    // Sign in user
     const signInUser = (email, password) => {
         setLoading(true);
         return signInWithEmailAndPassword(auth, email, password);
     }
 
-    // Sing google
+    // Sign in with Google
     const signInWithGoogle = () => {
         return signInWithPopup(auth, googleProvider);
     }
 
-    // Update profile data
+    // Update user profile data
     const updateUser = async (updatedData) => {
         await updateProfile(auth.currentUser, updatedData);
         setUser({ ...auth.currentUser });
     }
-    // singOut
+
+    // Sign out user
     const logOut = () => {
         return signOut(auth);
     }
 
     useEffect(() => {
         const unSubscribe = onAuthStateChanged(auth, (currentUser) => {
-            setUser(currentUser);
+            if (currentUser) {
+                axios.get(`http://localhost:3000/users?email=${currentUser.email}`)
+                    .then(response => {
+                        const serverData = response.data[0];
+                        setServerUserData(serverData);
+                        setUser({
+                            ...currentUser,
+                            name: serverData.name,
+                            photo: serverData.photo
+                        });
+                    })
+                    .catch(error => {
+                        console.error("Error fetching user data from server:", error);
+                    });
+            } else {
+                setUser(null);
+            }
             setLoading(false);
-        })
+        });
         return () => {
             unSubscribe();
         }
@@ -57,7 +74,8 @@ const AuthProvider = ({ children }) => {
         logOut,
         updateUser,
         loading
-    }
+    };
+
     return (
         <AuthContext.Provider value={userInfo}>
             {children}
