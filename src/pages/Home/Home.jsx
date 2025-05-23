@@ -21,9 +21,9 @@ const Home = () => {
         <>
             <HeroSlider />
 
-            <div className="container flex flex-col justify-center p-4 mx-auto md:p-8">
+            <div className="container flex flex-col justify-center p-4 mt-8 md:mt-14 mx-auto md:p-8">
                 <h2 className="mb-12 text-4xl font-bold leading-none text-center sm:text-5xl">The best plant</h2>
-                <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-8">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
                     {
                         displayPlants?.map(plant => <PlantCard key={plant._id} plant={plant} />)
                     }

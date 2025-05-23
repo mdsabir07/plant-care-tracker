@@ -53,7 +53,7 @@ const MyPlants = () => {
 
     return (
         <div className='container flex flex-col justify-center p-4 mx-auto md:p-8'>
-            <h2 className="mb-12 text-4xl font-bold leading-none text-center sm:text-5xl">
+            <h2 className="mt-6 md:mt-10 mb-6 md:mb-12 text-4xl font-bold leading-none text-center sm:text-5xl">
                 All plants : <span className='clrPrimary'>{plants?.length}</span>
             </h2>
             {plants.length === 0 ? (

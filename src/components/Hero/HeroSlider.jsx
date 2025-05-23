@@ -34,7 +34,7 @@ const slides = [
 
 const HeroSlider = () => {
     return (
-        <div className="w-full h-[700px] relative">
+        <div className="w-full h-[500px] md:h-[700px] relative">
             <Swiper
                 modules={[Navigation, Pagination, Autoplay]}
                 loop={true}

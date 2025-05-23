@@ -68,10 +68,11 @@ const Header = () => {
                     </div>
                     <ul tabIndex={0} className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow">
                         {navLinks}
+                        {userLinks}
                     </ul>
                 </div>
                 <Link to="/">
-                    <img src={logo} alt="Logo" className="max-w-40" />
+                    <img src={logo} alt="Logo" className="max-w-30 md:max-w-40" />
                 </Link>
             </div>
             <div className="navbar-center hidden lg:flex">
@@ -80,7 +81,9 @@ const Header = () => {
                 </ul>
             </div>
             <div className="navbar-end gap-6">
-                {userLinks}
+                <div className="hidden lg:flex lg:items-center gap-5">
+                    {userLinks}
+                </div>
                 <ThemeToggle />
             </div>
         </div>

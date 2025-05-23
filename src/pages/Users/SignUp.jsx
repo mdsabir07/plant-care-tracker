@@ -70,7 +70,7 @@ const SignUp = () => {
     }
     return (
         <div className="flex items-center justify-center text-center">
-            <form onSubmit={handleSignUp} className="flex flex-col w-full max-w-lg p-12 rounded shadow-lg">
+            <form onSubmit={handleSignUp} className="flex flex-col w-full max-w-lg p-6 lg:p-12 rounded shadow-lg">
                 <h1 className='text-4xl font-bold'>Sing up</h1>
                 <label htmlFor="name" className="self-start text-xs font-semibold mt-4">Name</label>
                 <input id="name" type="text" name='name' className="flex items-center h-12 px-4 mt-2 rounded  focus:outline-none focus:ring-2 border-1 border-[#00A63E]" />

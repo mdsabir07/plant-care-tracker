@@ -15,7 +15,7 @@ const PlantDetails = () => {
         <div className="p-5 mx-auto sm:p-10 md:p-16 shadow-lg">
             <div className="flex flex-col max-w-3xl mx-auto overflow-hidden rounded">
                 <img src={photo} alt={plantName} className="w-full h-60 object-cover sm:h-96" />
-                <div className="p-4 pb-12 m-4 mx-auto -mt-16 shadow-xl space-y-3 lg:max-w-2xl sm:px-6 sm:mx-12 lg:rounded-md">
+                <div className="p-4 pb-12 m-4 mx-auto mt-0 lg:-mt-16 shadow-xl space-y-3 lg:max-w-2xl sm:px-6 sm:mx-12 lg:rounded-md">
                     <div className="space-y-2">
                         <h1 className='text-4xl font-bold clrPrimary'>{plantName}</h1>
                         <p className="text-xs">By

@@ -34,12 +34,10 @@ const UpdatePlant = () => {
             })
     }
     return (
-        <div className='px-28 py-18'>
-            <div className='px-18 text-center'>
-                <h1 className='text-5xl font-bold'>Update Plant</h1>
-            </div>
+        <div className='px-8 lg:px-28 py-6 lg:py-18'>
+            <h1 className='mt-6 md:mt-10 mb-6 md:mb-12 text-4xl font-bold leading-none text-center sm:text-5xl'>Update Plant</h1>
 
-            <form onSubmit={handleUpdatePlant} className="flex flex-col mx-auto shadow-lg p-6 w-full md:w-8/12 space-y-12">
+            <form onSubmit={handleUpdatePlant} className="flex flex-col mx-auto shadow-lg p-0 lg:p-6 w-full lg:w-8/12 space-y-12">
                 <div className="grid grid-cols-12 gap-4">
                     <div className="col-span-full">
                         <label className="text-sm">Photo URL</label>

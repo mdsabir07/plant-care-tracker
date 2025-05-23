@@ -39,3 +39,8 @@ html.light .navbar a,
 html.light nav a {
   color: #00A63E;  /* Green link color when light */
 }
+
+/* overflow */
+html, body {
+  overflow-x: hidden;
+}
