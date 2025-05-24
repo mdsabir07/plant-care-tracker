@@ -19,7 +19,7 @@ export const router = createBrowserRouter([
         children: [
             {
                 index: true,
-                loader: () => fetch('http://localhost:3000/plants')
+                loader: () => fetch('https://b11a10-server-side-mdsabir07.vercel.app/plants')
                     .then(res => res.json())
                     .catch(err => {
                         console.error("Error fetching plants for All Plants page:", err);
@@ -42,7 +42,7 @@ export const router = createBrowserRouter([
 
             {
                 path: '/updateplant/:id',
-                loader: ({ params }) => fetch(`http://localhost:3000/plants/${params.id}`),
+                loader: ({ params }) => fetch(`https://b11a10-server-side-mdsabir07.vercel.app/plants/${params.id}`),
                 hydrateFallbackElement: <Loader></Loader>,
                 element: <PrivateRoute><UpdatePlant></UpdatePlant></PrivateRoute>,
                 handle: { title: 'Update Plant - Plant Care Tracker' }
@@ -52,7 +52,7 @@ export const router = createBrowserRouter([
                 loader: ({ request }) => {
                     const url = new URL(request.url);
                     const sortBy = url.searchParams.get('sortBy'); 
-                    const apiUrl = `http://localhost:3000/plants?sortBy=${sortBy || ''}`;
+                    const apiUrl = `https://b11a10-server-side-mdsabir07.vercel.app/plants?sortBy=${sortBy || ''}`;
 
                     return fetch(apiUrl)
                         .then(res => res.json())
@@ -67,7 +67,7 @@ export const router = createBrowserRouter([
             },
             {
                 path: '/plants/:id',
-                loader: ({ params }) => fetch(`http://localhost:3000/plants/${params.id}`)
+                loader: ({ params }) => fetch(`https://b11a10-server-side-mdsabir07.vercel.app/plants/${params.id}`)
                     .then(res => res.json())
                     .catch(err => {
                         console.error("Error fetching plants for All Plants page:", err);

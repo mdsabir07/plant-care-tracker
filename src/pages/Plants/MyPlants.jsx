@@ -14,7 +14,7 @@ const MyPlants = () => {
 
     useEffect(() => {
         if (user?.email) {
-            fetch(`http://localhost:3000/plants?email=${user.email}`)
+            fetch(`https://b11a10-server-side-mdsabir07.vercel.app/plants?email=${user.email}`)
                 .then(res => res.json())
                 .then(data => setPlants(data))
                 .catch(err => {
@@ -40,7 +40,7 @@ const MyPlants = () => {
             confirmButtonText: 'Yes, delete it!',
         }).then((result) => {
             if (result.isConfirmed) {
-                fetch(`http://localhost:3000/plants/${id}`, {
+                fetch(`https://b11a10-server-side-mdsabir07.vercel.app/plants/${id}`, {
                     method: 'DELETE',
                 })
                     .then(res => res.json())

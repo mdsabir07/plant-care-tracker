@@ -19,7 +19,7 @@ const AddPlant = () => {
         console.log(newPlant);
 
         // Send plant data to DB
-        fetch('http://localhost:3000/plants', {
+        fetch('https://b11a10-server-side-mdsabir07.vercel.app/plants', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',

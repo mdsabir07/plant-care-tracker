@@ -42,7 +42,7 @@ const AuthProvider = ({ children }) => {
     useEffect(() => {
         const unSubscribe = onAuthStateChanged(auth, (currentUser) => {
             if (currentUser) {
-                axios.get(`http://localhost:3000/users?email=${currentUser.email}`)
+                axios.get(`https://b11a10-server-side-mdsabir07.vercel.app/users?email=${currentUser.email}`)
                     .then(response => {
                         const serverData = response.data[0];
                         setServerUserData(serverData);

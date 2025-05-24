@@ -13,7 +13,7 @@ const UpdatePlant = () => {
         console.log(updatePlant);
 
         // send updated coffee to the db
-        fetch(`http://localhost:3000/plants/${_id}`, {
+        fetch(`https://b11a10-server-side-mdsabir07.vercel.app/plants/${_id}`, {
             method: "PUT",
             headers: {
                 "content-type": "application/json"

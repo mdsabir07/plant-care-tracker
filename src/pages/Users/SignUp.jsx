@@ -40,7 +40,7 @@ const SignUp = () => {
                 }
 
                 // save the profile information to DB
-                fetch('http://localhost:3000/users', {
+                fetch('https://b11a10-server-side-mdsabir07.vercel.app/users', {
                     method: 'POST',
                     headers: {
                         'content-type': 'application/json'
