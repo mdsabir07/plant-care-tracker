@@ -1,22 +1,23 @@
-import React from 'react';
+import React, { useContext } from 'react';
+import { Navigate, useLocation } from 'react-router-dom';
 import { AuthContext } from './AuthContexts';
-import { Navigate, useLocation } from 'react-router';
 import Loader from '../components/Loader/Loader';
-import { use } from 'react';
 
 const PrivateRoute = ({ children }) => {
-    const { user, loading } = use(AuthContext);
+    const { user, loading } = useContext(AuthContext);
     const location = useLocation();
 
     if (loading) {
         return <Loader />;
     }
 
-    if (user && user?.email) {
+    if (user && user.email) {
         return children;
     }
 
-    return <Navigate to="/signin" state={{ from: location }} replace />;
+    // Pass the current location as state to the sign-in page
+    // return <Navigate to="/signin" state={{ from: location }} replace />;
+    return <Navigate state={location.pathname} to="/signin"></Navigate>;
 };
 
 export default PrivateRoute;

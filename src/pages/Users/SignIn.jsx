@@ -1,67 +1,61 @@
-import React, { use, useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router';
+import React, { useContext, useState } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { AuthContext } from '../../provider/AuthContexts';
 import Swal from 'sweetalert2';
 
 const SignIn = () => {
-
-    const { signInUser, signInWithGoogle } = use(AuthContext);
+    const { signInUser, signInWithGoogle } = useContext(AuthContext);
     const [err, setErr] = useState('');
-
     const location = useLocation();
     const navigate = useNavigate();
 
+    // Retrieve the 'from' path from the location state
+    const from = location.state?.from?.pathname || "/";
+
     const handleSignIn = e => {
         e.preventDefault();
-        const form = e.target;
-        const email = form.email.value;
-        const password = form.password.value;
+        const email = e.target.email.value;
+        const password = e.target.password.value;
 
         setErr('');
 
         signInUser(email, password)
             .then(res => {
-                const loginUser = res.user;
-                console.log(loginUser);
                 Swal.fire({
                     position: "center",
                     icon: "success",
-                    title: `You ${loginUser} Successfully sign in!`,
+                    title: `Welcome back ${res.user.displayName || res.user.email}!`,
                     showConfirmButton: false,
                     timer: 1500
                 });
                 navigate(`${location.state ? location.state : "/"}`);
             })
             .catch(error => {
-                const errorCode = error.code;
-                const errorMsg = error.message;
-                setErr(errorCode, errorMsg);
-            })
-    }
+                setErr(`${error.code}: ${error.message}`);
+            });
+    };
 
     const handleSignInGoogle = () => {
         signInWithGoogle()
             .then(res => {
-                const loginUser = res.user;
                 Swal.fire({
                     position: "center",
                     icon: "success",
-                    title: `You ${loginUser} Successfully sign in!`,
+                    title: `Welcome back ${res.user.displayName || res.user.email}!`,
                     showConfirmButton: false,
                     timer: 1500
                 });
-                navigate(location?.state || '/');
+                navigate(from, { replace: true });
             })
             .catch(error => {
-                const errorCode = error.code;
-                const errorMsg = error.message;
-                setErr(errorCode, errorMsg);
-            })
-    }
+                setErr(`${error.code}: ${error.message}`);
+            });
+    };
+
     return (
         <div className="flex items-center justify-center text-center">
             <form onSubmit={handleSignIn} className="flex flex-col w-full max-w-lg p-6 lg:p-12 rounded shadow-lg">
-                <h1 className='text-4xl font-bold'>Sing In</h1>
+                <h1 className='text-4xl font-bold'>Sign In</h1>
                 <label htmlFor="email" className="self-start text-xs font-semibold">Email</label>
                 <input id="email" type="email" name='email' className="flex items-center h-12 px-4 mt-2 rounded focus:outline-none focus:ring-2 border-1 border-[#00A63E]" />
                 <label htmlFor="password" className="self-start mt-3 text-xs font-semibold">Password</label>

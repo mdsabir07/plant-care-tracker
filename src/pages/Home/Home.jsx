@@ -11,9 +11,8 @@ const Home = () => {
     const [displayPlants, setDisplayPlants] = useState([]);
 
     useEffect(() => {
-        console.log('Fetched Plants:', plants);  // Debug log
         if (plants && plants.length) {
-            setDisplayPlants(plants.slice(0, 8)); // Slice the first 8 plants
+            setDisplayPlants(plants.slice(0, 8));
         }
     }, [plants]);
 

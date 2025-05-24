@@ -1,14 +1,16 @@
 import React, { useEffect, useState, useContext } from 'react';
 import Swal from 'sweetalert2';
 import { AuthContext } from '../../provider/AuthContexts';
-import { useNavigate } from 'react-router-dom';  // Import useNavigate from react-router-dom
+import { useNavigate } from 'react-router-dom';
 import { GrUpdate } from "react-icons/gr";
 import { MdDelete } from "react-icons/md";
 
 const MyPlants = () => {
     const { user } = useContext(AuthContext);
     const [plants, setPlants] = useState([]);
-    const navigate = useNavigate();  // Initialize useNavigate
+    const navigate = useNavigate();
+
+    console.log(user);
 
     useEffect(() => {
         if (user?.email) {
@@ -53,8 +55,28 @@ const MyPlants = () => {
 
     return (
         <div className='container flex flex-col justify-center p-4 mx-auto md:p-8'>
+
+            <div className="sm:flex sm:space-x-6">
+                <div className="flex-shrink-0 w-full mb-6 h-60 sm:h-80 sm:w-80 sm:mb-0">
+                    <img src={user?.photo} alt={user?.name} className="object-cover object-center w-full h-full rounded" />
+                </div>
+                <div className="flex flex-col space-y-4">
+                    <div>
+                        <h2 className="text-4xl font-bold leading-none sm:text-5xl">{user?.name}</h2>
+                    </div>
+                    <div className="space-y-1">
+                        <span className="flex items-center space-x-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-label="Email address" className="w-6 h-6">
+                                <path fill="currentColor" d="M274.6,25.623a32.006,32.006,0,0,0-37.2,0L16,183.766V496H496V183.766ZM464,402.693,339.97,322.96,464,226.492ZM256,51.662,454.429,193.4,311.434,304.615,256,268.979l-55.434,35.636L57.571,193.4ZM48,226.492,172.03,322.96,48,402.693ZM464,464H48V440.735L256,307.021,464,440.735Z"></path>
+                            </svg>
+                            <span className="text-2xl">{user.email}</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            
             <h2 className="mt-6 md:mt-10 mb-6 md:mb-12 text-4xl font-bold leading-none text-center sm:text-5xl">
-                All plants : <span className='clrPrimary'>{plants?.length}</span>
+                Your All plants : <span className='clrPrimary'>{plants?.length}</span>
             </h2>
             {plants.length === 0 ? (
                 <p>No plants found</p>
