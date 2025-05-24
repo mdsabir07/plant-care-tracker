@@ -12,7 +12,7 @@ const DateFnsCard = ({ title, date }) => {
 
   if (!parsedDate || isNaN(parsedDate)) {
     return (
-      <div className="bg-white shadow-lg rounded-lg p-6 w-64">
+      <div className="shadow-lg rounded-lg p-6 w-64">
         <h2 className="text-xl font-semibold text-center">{title}</h2>
         <p className="mt-4 text-center text-red-600">Invalid date format</p>
       </div>
@@ -22,9 +22,9 @@ const DateFnsCard = ({ title, date }) => {
   const formattedDate = format(parsedDate, 'MMMM dd, yyyy'); 
 
   return (
-    <div className="bg-white shadow-lg rounded-lg p-6 w-64">
+    <div className="shadow-lg rounded-lg p-6 w-64">
       <h2 className="text-xl font-semibold text-center">{title}</h2>
-      <p className="mt-4 text-center text-gray-600">{formattedDate}</p>
+      <p className="mt-4 text-center">{formattedDate}</p>
     </div>
   );
 };
