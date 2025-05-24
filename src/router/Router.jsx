@@ -49,12 +49,18 @@ export const router = createBrowserRouter([
             },
             {
                 path: '/allplants',
-                loader: () => fetch('http://localhost:3000/plants')
-                    .then(res => res.json())
-                    .catch(err => {
-                        console.error("Error fetching plants for All Plants page:", err);
-                        return [];
-                    }),
+                loader: ({ request }) => {
+                    const url = new URL(request.url);
+                    const sortBy = url.searchParams.get('sortBy'); 
+                    const apiUrl = `http://localhost:3000/plants?sortBy=${sortBy || ''}`;
+
+                    return fetch(apiUrl)
+                        .then(res => res.json())
+                        .catch(err => {
+                            console.error("Error fetching plants for All Plants page:", err);
+                            return [];
+                        });
+                },
                 hydrateFallbackElement: <Loader></Loader>,
                 Component: AllPlants,
                 handle: { title: 'All Plants - Plant Care Tracker' }

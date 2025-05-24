@@ -5,6 +5,9 @@ import { useState, useEffect } from 'react';
 import HeroSlider from '../../components/Hero/HeroSlider';
 import TopPlantCareMistakes from '../../components/TopPlantCareMistakes';
 import Newsletter from '../../components/NewsLetter';
+import { Tooltip } from 'react-tooltip'
+import ToolTipWrap from '../../components/ToolTipWrap';
+import DateFnsCard from '../../components/DateFnsCard';
 
 const Home = () => {
     const plants = useLoaderData();
@@ -33,6 +36,18 @@ const Home = () => {
 
             {/* Newsletter */}
             <Newsletter />
+
+            <div className="flex flex-col justify-center items-center py-10">
+                <h2 className="mb-12 text-4xl font-bold leading-none text-center sm:text-5xl">React tooltip and Date-Fns</h2>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <p className='text-center text-xl'>ToolTip <br />
+                        <ToolTipWrap id="my-tooltip" />
+                    </p>
+                    <DateFnsCard title="ISO Format" date="2023-10-01" />
+                    <DateFnsCard title="US Format - MM/DD/YYYY" date="10/01/2023" />
+                </div>
+                {/* <LottieAnim /> */}
+            </div>
         </>
     );
 };

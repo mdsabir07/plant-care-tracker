@@ -9,7 +9,6 @@ const SignIn = () => {
     const location = useLocation();
     const navigate = useNavigate();
 
-    // Retrieve the 'from' path from the location state
     const from = location.state?.from?.pathname || "/";
 
     const handleSignIn = e => {
@@ -28,7 +27,13 @@ const SignIn = () => {
                     showConfirmButton: false,
                     timer: 1500
                 });
-                navigate(`${location.state ? location.state : "/"}`);
+
+                if (typeof from === "string" && from.startsWith("/")) {
+                    navigate(from, { replace: true });
+                } else {
+                    navigate("/", { replace: true });
+                }
+
             })
             .catch(error => {
                 setErr(`${error.code}: ${error.message}`);
@@ -45,7 +50,12 @@ const SignIn = () => {
                     showConfirmButton: false,
                     timer: 1500
                 });
-                navigate(from, { replace: true });
+
+                if (typeof from === "string" && from.startsWith("/")) {
+                    navigate(from, { replace: true });
+                } else {
+                    navigate("/", { replace: true });
+                }
             })
             .catch(error => {
                 setErr(`${error.code}: ${error.message}`);

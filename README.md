@@ -1,12 +1,59 @@
-# React + Vite
+# 🌿 Plant Care Tracker
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Welcome to **Plant Care Tracker** — a responsive web application designed to help plant lovers monitor, manage, and track the care routines of their plants with ease. Whether you're a beginner or a seasoned plant parent, this app helps ensure your plants thrive.
 
-Currently, two official plugins are available:
+🔗 **Live Website**: [https://your-live-site-link.com](https://your-live-site-link.com)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## Expanding the ESLint configuration
+## ✨ Features
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- ✅ **User Authentication & Authorization**
+  - Secure login system using Firebase.
+  - Private routes protected via `react-router`.
+
+- 🌗 **Dark/Light Theme Toggle**
+  - Built-in support for dark and light modes with real-time switching using `daisyUI`.
+
+- 📦 **Fully Responsive Design**
+  - Optimized layouts for mobile, tablet, and desktop views with Tailwind CSS.
+
+- 🌱 **Dynamic Plant Care Management**
+  - Track watering, fertilizing, and sunlight schedules for each plant.
+  - Add/edit/delete plants and care logs stored in MongoDB using Axios API.
+
+- 🎯 **Enhanced UX with Modern Tools**
+  - Smooth transitions using `sweetalert2` for user feedback.
+  - Iconography via `react-icons`.
+  - Carousel/slider support using `swiper.js` or similar.
+
+---
+
+## 🛠️ Built With
+
+- React
+- React Router DOM
+- Firebase Auth
+- Axios
+- MongoDB (via a backend API)
+- Tailwind CSS + DaisyUI
+- Environment Variables for sensitive config
+- SweetAlert2
+- React Icons
+- Dark/Light Theme Toggle
+
+---
+
+## 🔐 Security
+
+- Environment variables (`.env` and `.env.local`) are used to store sensitive Firebase and API credentials.
+- Only authorized users can add or modify plant care information.
+
+---
+
+## 📱 Responsive Views
+
+Tested across major screen sizes:
+- 📱 Mobile
+- 💻 Desktop
+- 📲 Tablets

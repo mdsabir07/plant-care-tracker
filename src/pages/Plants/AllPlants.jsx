@@ -4,9 +4,21 @@ import { Link, useLoaderData } from 'react-router';
 
 const AllPlants = () => {
     const plants = useLoaderData();
+
+    const handleSortChange = (sortBy) => {
+        const url = new URL(window.location);
+        url.searchParams.set('sortBy', sortBy); 
+        window.history.pushState({}, '', url); 
+    };
+
     return (
         <div className="container flex flex-col justify-center p-4 mx-auto md:p-8">
             <h2 className="mt-6 md:mt-10 mb-6 md:mb-12 text-4xl font-bold leading-none text-center sm:text-5xl">All plants : <span className='clrPrimary'>{plants?.length}</span></h2>
+            <select onChange={(e) => handleSortChange(e.target.value)}>
+                <option value="">Sort By</option>
+                <option value="nextWateredDate">Next Watering Date</option>
+                <option value="careLevel">Care Level</option>
+            </select>
 
             <div className="overflow-x-auto">
                 <table className="table w-full p-6 text-xs text-left whitespace-nowrap">

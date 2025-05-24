@@ -15,9 +15,7 @@ const PrivateRoute = ({ children }) => {
         return children;
     }
 
-    // Pass the current location as state to the sign-in page
-    // return <Navigate to="/signin" state={{ from: location }} replace />;
-    return <Navigate state={location.pathname} to="/signin"></Navigate>;
+    return <Navigate state={location?.pathname} to="/signin"></Navigate>;
 };
 
 export default PrivateRoute;
