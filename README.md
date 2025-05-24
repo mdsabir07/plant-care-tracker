@@ -2,7 +2,7 @@
 
 Welcome to **Plant Care Tracker** — a responsive web application designed to help plant lovers monitor, manage, and track the care routines of their plants with ease. Whether you're a beginner or a seasoned plant parent, this app helps ensure your plants thrive.
 
-🔗 **Live Website**: [https://your-live-site-link.com](https://your-live-site-link.com)
+🔗 **Live Website**: [https://assigned10-plant-care-tracker.web.app/](Visit now)
 
 ---
 
