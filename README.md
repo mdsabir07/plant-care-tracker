@@ -1,3 +1,6 @@
+<!-- Cover Image -->
+![Plant Care Tracker Banner](.github/Plant-Care-Tracker.png)
+
 # 🌿 Plant Care Tracker
 
 Welcome to **Plant Care Tracker** — a responsive web application designed to help plant lovers monitor, manage, and track the care routines of their plants with ease. Whether you're a beginner or a seasoned plant parent, this app helps ensure your plants thrive.
